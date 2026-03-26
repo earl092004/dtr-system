@@ -86,6 +86,8 @@ bg-green-100 text-green-700
 </a>
 </td>
 
+
+
 <td class="py-4 px-4">
 <div class="flex justify-center gap-2">
 <a href="/admin/employees/{{ $employee->id }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-semibold">

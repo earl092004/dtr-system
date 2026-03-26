@@ -1,112 +1,248 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
-                    </a>
-                </div>
+<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 sticky top-0 z-50" style="box-shadow: 0 1px 3px rgba(0,0,0,0.05)">
 
-                <!-- Navigation Links -->
-                <!-- Navigation Links -->
-<div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+nav, nav * { font-family: 'DM Sans', sans-serif; }
 
-    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-        {{ __('Dashboard') }}
-    </x-nav-link>
+.nav-link-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+}
+.nav-link-item:hover {
+    background: #f5f3ff;
+    color: #4f46e5;
+}
+.nav-link-item.active {
+    background: #eef2ff;
+    color: #4f46e5;
+    font-weight: 600;
+}
 
-    <x-nav-link :href="route('records')" :active="request()->routeIs('records')">
-        Attendance Records
-    </x-nav-link>
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    letter-spacing: 0.01em;
+}
+.admin-badge:hover { opacity: 0.9; transform: translateY(-1px); }
 
-</div>
-            </div>
+.user-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+.user-trigger:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+}
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+.avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.03em;
+}
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    border-radius: 8px;
+    margin: 2px 8px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+.mobile-nav-link:hover, .mobile-nav-link.active {
+    background: #eef2ff;
+    color: #4f46e5;
+}
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
+.wordmark {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.wordmark span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+</style>
 
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 gap-4">
 
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
-@if(auth()->user()->role === 'admin')
-<x-nav-link :href="url('/admin/dashboard')">
-    Admin Panel
-</x-nav-link>
-@endif
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-900 focus:text-gray-500 dark:focus:text-gray-400 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+        {{-- Logo / Wordmark --}}
+        <div class="flex items-center gap-6 flex-shrink-0">
+            <a href="{{ route('dashboard') }}" class="wordmark">
+                <span>A</span>
+                AttendEase
+            </a>
+
+            {{-- Desktop Nav Links --}}
+            <div class="hidden sm:flex items-center gap-1">
+                <a href="{{ route('dashboard') }}"
+                   class="nav-link-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    🏠 Dashboard
+                </a>
+                <a href="{{ route('records') }}"
+                   class="nav-link-item {{ request()->routeIs('records') ? 'active' : '' }}">
+                    📋 Attendance Records
+                </a>
             </div>
         </div>
-    </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
+        {{-- Right Side --}}
+        <div class="hidden sm:flex items-center gap-3">
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
+            {{-- Admin Badge --}}
+            @if(auth()->user()->role === 'admin')
+            <a href="{{ url('/admin/dashboard') }}" class="admin-badge">
+                ⚙️ Admin Panel
+            </a>
+            @endif
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
+            {{-- User Dropdown --}}
+            <x-dropdown align="right" width="48">
+                <x-slot name="trigger">
+                    <button class="user-trigger">
+                        <div class="avatar">
+                            {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
+                        </div>
+                        <span class="max-w-[120px] truncate">{{ Auth::user()->name }}</span>
+                        <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </x-slot>
 
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+                <x-slot name="content">
+                    <div style="padding: 8px 14px 6px; border-bottom: 1px solid #f3f4f6; margin-bottom: 4px">
+                        <p style="font-size:0.75rem; font-weight:600; color:#6b7280; text-transform:uppercase; letter-spacing:0.07em">Signed in as</p>
+                        <p style="font-size:0.875rem; font-weight:600; color:#111827; margin-top:2px">{{ Auth::user()->name }}</p>
+                        <p style="font-size:0.75rem; color:#9ca3af">{{ Auth::user()->email }}</p>
+                    </div>
 
-                    <x-dropdown-link :href="route('logout')"
-                        onclick="event.preventDefault();
-                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
+                    <x-dropdown-link :href="route('profile.edit')">
+                        👤 &nbsp;{{ __('Profile') }}
                     </x-dropdown-link>
 
-                </form>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-dropdown-link :href="route('logout')"
+                            onclick="event.preventDefault(); this.closest('form').submit();">
+                            🚪 &nbsp;{{ __('Log Out') }}
+                        </x-dropdown-link>
+                    </form>
+                </x-slot>
+            </x-dropdown>
+
+        </div>
+
+        {{-- Hamburger --}}
+        <div class="-me-2 flex items-center sm:hidden">
+            <button @click="open = !open"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition">
+                <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                    <path :class="{'hidden': open, 'inline-flex': !open}" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    <path :class="{'hidden': !open, 'inline-flex': open}" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+{{-- Mobile Menu --}}
+<div :class="{'block': open, 'hidden': !open}" class="hidden sm:hidden border-t border-gray-100"
+     style="background:#fafafa">
+
+    <div class="px-2 pt-3 pb-2 space-y-1">
+        <a href="{{ route('dashboard') }}"
+           class="mobile-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            🏠 Dashboard
+        </a>
+        <a href="{{ route('records') }}"
+           class="mobile-nav-link {{ request()->routeIs('records') ? 'active' : '' }}">
+            📋 Attendance Records
+        </a>
+        @if(auth()->user()->role === 'admin')
+        <a href="{{ url('/admin/dashboard') }}" class="mobile-nav-link" style="color:#4f46e5; font-weight:600">
+            ⚙️ Admin Panel
+        </a>
+        @endif
+    </div>
+
+    <div class="border-t border-gray-100 px-2 pt-3 pb-4">
+        <div class="flex items-center gap-3 px-3 py-2 mb-2">
+            <div class="avatar">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</div>
+            <div>
+                <p style="font-size:0.875rem; font-weight:600; color:#111827">{{ Auth::user()->name }}</p>
+                <p style="font-size:0.75rem; color:#9ca3af">{{ Auth::user()->email }}</p>
             </div>
         </div>
+
+        <a href="{{ route('profile.edit') }}" class="mobile-nav-link">👤 Profile</a>
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="mobile-nav-link w-full text-left" style="background:none; border:none; cursor:pointer">
+                🚪 Log Out
+            </button>
+        </form>
     </div>
+
+</div>
+
 </nav>
